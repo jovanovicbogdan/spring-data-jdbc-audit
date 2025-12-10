@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: spring-data-jdbc-audit
+  datasource:
+    url: jdbc:postgresql://localhost:5432/audit
+    username: postgres
+    password: rootpassword
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      data-source-properties:
+        stringtype: unspecified
+  sql:
+    init:
+      mode: always
+logging:
+  level:
+    org.springframework.jdbc: trace
+    dev.bogdanjovanovic: trace
