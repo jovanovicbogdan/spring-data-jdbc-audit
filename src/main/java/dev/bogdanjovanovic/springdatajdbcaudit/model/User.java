@@ -8,8 +8,8 @@ import org.springframework.data.relational.core.mapping.Table;
 
 @Data
 @Builder
-@Table
-public class Users {
+@Table("users")
+public class User {
 
   @Id
   private Long userId;

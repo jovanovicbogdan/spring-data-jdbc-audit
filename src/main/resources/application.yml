@@ -6,9 +6,6 @@ spring:
     username: postgres
     password: rootpassword
     driver-class-name: org.postgresql.Driver
-    hikari:
-      data-source-properties:
-        stringtype: unspecified
   sql:
     init:
       mode: always

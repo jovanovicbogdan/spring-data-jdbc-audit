@@ -1,6 +1,6 @@
 package dev.bogdanjovanovic.springdatajdbcaudit.audit.model;
 
-import dev.bogdanjovanovic.springdatajdbcaudit.model.Users;
+import dev.bogdanjovanovic.springdatajdbcaudit.model.User;
 import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Data;
@@ -14,8 +14,8 @@ import org.springframework.data.relational.core.mapping.Table;
 
 @Data
 @Builder
-@Table
-public class UsersAudit {
+@Table("users_audit")
+public class UserAudit {
 
   @Id
   private Long userId;
@@ -33,11 +33,11 @@ public class UsersAudit {
   @LastModifiedDate
   private LocalDateTime modifiedAt;
 
-  public static UsersAudit from(final Users users) {
-    return UsersAudit.builder()
-        .userId(users.getUserId())
-        .email(users.getEmail())
-        .password(users.getPassword())
+  public static UserAudit from(final User user) {
+    return UserAudit.builder()
+        .userId(user.getUserId())
+        .email(user.getEmail())
+        .password(user.getPassword())
         .build();
   }
 
