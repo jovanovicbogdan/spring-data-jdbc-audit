@@ -10,8 +10,8 @@ public interface UserRepository extends Repository<User, Long> {
 
   void saveAll(Iterable<User> users);
 
-  Optional<User> findByUserId(Long userId);
+  Optional<User> findById(Long userId);
 
-  void deleteByUserId(Long userId);
+  void delete(User user);
 
 }

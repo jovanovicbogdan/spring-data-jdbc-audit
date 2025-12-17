@@ -25,7 +25,7 @@ public class UserAuditListener extends AbstractRelationalEventListener<User> {
       if (dbAction instanceof DbAction.UpdateRoot<?>) {
         final var newUser = event.getEntity();
         final var userId = newUser.getUserId();
-        final var oldUserRecord = userRepository.findByUserId(userId).orElseThrow(
+        final var oldUserRecord = userRepository.findById(userId).orElseThrow(
             () -> new RuntimeException(
                 String.format("User with id '%s' not found.", userId)));
         final var userAudit = UserAudit.from(oldUserRecord);

@@ -75,7 +75,7 @@ class ApplicationTests {
         .password("password")
         .build();
     userRepository.saveAll(List.of(user1, user2));
-    userRepository.deleteByUserId(user2.getUserId());
+    userRepository.delete(user2);
     assertThat(JdbcTestUtils.countRowsInTable(jdbcClient, "users_audit")).isEqualTo(1);
   }
 
